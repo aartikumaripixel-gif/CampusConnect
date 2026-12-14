@@ -1,9 +1,10 @@
-const mongoose = require('mongoose');
 
-/**
- * Connects the application to MongoDB using the MONGO_URI environment variable.
- * Exits the process if the connection fails so the server never runs without a database.
- */
+const mongoose = require('mongoose');
+const dns = require('dns');
+
+// Use Google DNS for MongoDB Atlas SRV lookup
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+
 const connectDB = async () => {
   const mongoUri = process.env.MONGO_URI;
 
